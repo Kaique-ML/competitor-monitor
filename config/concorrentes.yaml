@@ -1,0 +1,25 @@
+concorrentes:
+  - nome: "Empresa A"
+    url: "https://empresaA.com.br/produtos"
+    monitorar: [precos, lancamentos, promocoes]
+
+  - nome: "Empresa B"
+    url: "https://empresaB.com.br/catalogo"
+    monitorar: [precos, estoque]
+
+alertas:
+  queda_preco_threshold: 5
+  novo_produto: true
+  promocao_detectada: true
+
+briefing:
+  horario: "08:00"
+  canais:
+    - slack
+    - whatsapp
+    - email
+  resumo_ia: true
+
+schedule:
+  interval_hours: 6
+  quiet_hours: "23:00-07:00"

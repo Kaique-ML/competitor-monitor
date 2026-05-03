@@ -1,0 +1,24 @@
+version: "3.9"
+services:
+  dashboard:
+    build: .
+    ports: ["8501:8501"]
+    env_file: .env
+    command: streamlit run dashboard/app.py
+
+  monitor:
+    build: .
+    env_file: .env
+    command: python -m scraper.monitor
+
+  postgres:
+    image: postgres:16
+    ports: ["5432:5432"]
+    environment:
+      POSTGRES_DB: competitor_monitor
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pass
+
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
